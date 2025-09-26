@@ -1,0 +1,103 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Функція видаляє символ на заданій позиції
+string removeCharAt(string str, int pos) {
+    if (pos >= 0 && pos < str.length()) {
+        str.erase(pos, 1); // Видаляємо 1 символ з позиції
+    }
+    return str;
+}
+
+int main() {
+    string s = "Приклад";
+    int pos = 3;
+
+    // Видаляємо символ на позиції
+    string result = removeCharAt(s, pos);
+
+    // Виводимо результат
+    cout << "Результат: " << result << endl;
+    return 0;
+}
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Функція видаляє всі входження символу
+string removeAllChar(string str, char ch) {
+    string result = "";
+    for (char c : str) {
+        if (c != ch)
+            result += c; // Додаємо символ, якщо він не співпадає
+    }
+    return result;
+}
+
+int main() {
+    string s = "абракадабра";
+    char ch = 'а';
+
+    // Видаляємо всі символи 'а'
+    string result = removeAllChar(s, ch);
+
+    // Виводимо результат
+    cout << "Результат: " << result << endl;
+    return 0;
+}
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Функція вставляє символ у задану позицію
+string insertCharAt(string str, char ch, int pos) {
+    if (pos >= 0 && pos <= str.length()) {
+        str.insert(pos, 1, ch); // Вставляємо символ
+    }
+    return str;
+}
+
+int main() {
+    string s = "Привт";
+    char ch = 'і';
+    int pos = 4;
+
+    // Вставляємо символ у слово
+    string result = insertCharAt(s, ch, pos);
+
+    // Виводимо результат
+    cout << "Результат: " << result << endl;
+    return 0;
+}
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Функція замінює всі '.' на '!'
+string replaceDotsWithExclamations(string str) {
+    for (char& c : str) {
+        if (c == '.') {
+            c = '!'; // Заміна крапки на знак оклику
+        }
+    }
+    return str;
+}
+
+int main() {
+    string input;
+
+    // Вводимо рядок з крапками
+    cout << "Введіть рядок з крапками: ";
+    getline(cin, input);
+
+    // Замінюємо крапки
+    string result = replaceDotsWithExclamations(input);
+
+    // Виводимо результат
+    cout << "Результат: " << result << endl;
+    return 0;
+}
